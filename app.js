@@ -36,7 +36,7 @@ void main(){if(uCat&&P.z<.004)discard;vec3 V=normalize(uCam-P),N=normalize(Nn);i
  if(uCat){O=vec4(sqrt(clamp(c*uSang/4.,0.,1.)),1.);return;}O=vec4(agx(c*uSang)+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/200.,1.);}`;
 function chuong(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}}
 // ---- tai du lieu
-const BAN='?v=3',PHAN=4; // canh.bin (gzip) cat 4 phan de tai song song
+const BAN='?v=4',PHAN=4; // canh.bin (gzip) cat 4 phan de tai song song
 async function tai(){
  const kq=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r},J=await(await kq('canh.json'+BAN)).json();let da=0,tong=0;
  const R=await Promise.all([...Array(PHAN).keys()].map(i=>kq('canh.'+i+'.bin'+BAN)));for(const r of R)tong+=+r.headers.get('content-length')||0;
@@ -51,11 +51,11 @@ async function anh(f,srgb=true,lat=true){const b=await hinh(f,lat,cham&&/^nv_mat
 // ---- video gioi thieu: phat truoc, du lieu 3D tai ngam; dung hinh 3D chi bat dau khi video nghi de khong lam giat
 const vd=$('vd');let nghi,muon=false,xong=false;const phimNghi=new Promise(r=>nghi=r);
 function hop(){$('hop').classList.add('hien');$('qua').hidden=true;nghi()}
-function chieu(){$('hop').classList.remove('hien');$('qua').hidden=false;$('phim').classList.remove('het');vd.currentTime=0;vd.play().catch(()=>{$('lai').textContent='Xem video';hop()})}
-function thamQuan(){muon=true;vd.pause();nghi();$('phim').classList.add('het');if(xong)vao()}
+function chieu(){$('hop').classList.remove('hien');$('qua').hidden=false;$('phim').classList.remove('het');PHIM.mo().catch(e=>{if(e.name==='NotAllowedError'){$('lai').textContent='Xem video';hop()}})}
+function thamQuan(){muon=true;PHIM.dung();nghi();$('phim').classList.add('het');if(xong)vao()}
 $('cach').textContent=cham?'Cần gạt trái để đi, vuốt màn hình để nhìn, chạm vào cửa và sản phẩm để tương tác.':'Phím W A S D để đi, chuột để nhìn. Bấm vào cửa, sản phẩm, ghế để tương tác.';
-vd.onended=hop;vd.onerror=hop;vd.onplay=()=>$('lai').textContent='Xem lại video';$('tham').onclick=$('qua').onclick=thamQuan;$('lai').onclick=chieu;
-if(TH.has('thu'))thamQuan();else{const n=innerWidth<innerHeight?'doc':'ngang';vd.poster='video/'+n+'.jpg';vd.src='video/'+n+'.mp4';if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('lai').textContent='Xem video';hop()}else chieu()}
+PHIM.khiHet=()=>{$('lai').textContent='Xem lại video';hop()};$('tham').onclick=$('qua').onclick=thamQuan;$('lai').onclick=chieu;
+if(TH.has('thu'))thamQuan();else if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('lai').textContent='Xem video';hop()}else chieu();
 // ---- khoi dong
 let J,PR,K=[],LUOI,ENV,TR,GU=null;const V={p:[29.6,-1.9,0],yaw:Math.PI,pit:.02,cao:1.58,z:-1.4,vx:0,vy:0,buoc:0},TTr=[];let den=1,denD=1,cam=null,ngoi=null,chon=null,t0=0,tg=0,chay=false,tBao=-9,dpr=1,guongBat=true;
 let TA=1.1,SA=1.15,SG=1.2; // do theo anh Blender cung goc
