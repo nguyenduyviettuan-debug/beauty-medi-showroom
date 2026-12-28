@@ -36,15 +36,15 @@ void main(){if(uCat&&P.z<.004)discard;vec3 V=normalize(uCam-P),N=normalize(Nn);i
  if(uCat){O=vec4(sqrt(clamp(c*uSang/4.,0.,1.)),1.);return;}O=vec4(agx(c*uSang)+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/200.,1.);}`;
 function chuong(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}}
 // ---- tai du lieu
-const PHAN=4; // canh.bin (gzip) cat 4 phan de tai song song
+const BAN='?v=3',PHAN=4; // canh.bin (gzip) cat 4 phan de tai song song
 async function tai(){
- const kq=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r},J=await(await kq('canh.json')).json();let da=0,tong=0;
- const R=await Promise.all([...Array(PHAN).keys()].map(i=>kq('canh.'+i+'.bin')));for(const r of R)tong+=+r.headers.get('content-length')||0;
+ const kq=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r},J=await(await kq('canh.json'+BAN)).json();let da=0,tong=0;
+ const R=await Promise.all([...Array(PHAN).keys()].map(i=>kq('canh.'+i+'.bin'+BAN)));for(const r of R)tong+=+r.headers.get('content-length')||0;
  const L=await Promise.all(R.map(async r=>{const d=r.body.getReader(),a=[];for(;;){const{done,value}=await d.read();if(done)return new Blob(a);a.push(value);da+=value.length;if(tong)$('thanh').firstChild.style.width=Math.min(80,da/tong*80)+'%'}}));
  return[J,new Uint8Array(await new Response(new Blob(L).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]}
 function mo(B,off,n,cot,bit){const K=bit/8,A=bit===32?new Uint32Array(n*cot):bit===16?new Uint16Array(n*cot):new Uint8Array(n*cot);let o=off;for(let c=0;c<cot;c++){let v=0;for(let i=0;i<n;i++){let z=B[o+i];if(K>1)z|=B[o+n+i]<<8;if(K>2)z=(z|B[o+2*n+i]<<16|B[o+3*n+i]<<24)>>>0;v+=(z>>>1)^-(z&1);A[i*cot+c]=v}o+=n*K}return A}
 const anhTrang=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));return t};
-async function hinh(f,lat=true,w=0){const r=await fetch('anh/'+f+'.webp');if(!r.ok)throw Error(f);return createImageBitmap(await r.blob(),{...(w?{resizeWidth:w,resizeHeight:w,resizeQuality:'high'}:{}),imageOrientation:lat?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'})}
+async function hinh(f,lat=true,w=0){const r=await fetch('anh/'+f+'.webp'+BAN);if(!r.ok)throw Error(f);return createImageBitmap(await r.blob(),{...(w?{resizeWidth:w,resizeHeight:w,resizeQuality:'high'}:{}),imageOrientation:lat?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'})}
 // dien thoai dung ban do sang 2048 (tep _dt) va mat nhan vien 1024: bot gan mot nua bo nho hinh
 const SANG=i=>'sang_'+i+(cham?'_dt':'');
 async function anh(f,srgb=true,lat=true){const b=await hinh(f,lat,cham&&/^nv_mat_\d/.test(f)?1024:0),t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,srgb?gl.SRGB8_ALPHA8:gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));b.close();return t}
@@ -61,7 +61,7 @@ let J,PR,K=[],LUOI,ENV,TR,GU=null;const V={p:[29.6,-1.9,0],yaw:Math.PI,pit:.02,c
 let TA=1.1,SA=1.15,SG=1.2; // do theo anh Blender cung goc
 async function dau(){
  if(!gl)return loi('Trình duyệt này chưa hỗ trợ WebGL 2. Bạn thử Chrome, Edge hoặc Safari bản mới nhé.');if(!('DecompressionStream'in window))return loi('Trình duyệt hơi cũ. Bạn cập nhật lên bản mới giúp nhé.');
- if(!muon)await Promise.race([phimNghi,new Promise(r=>{vd.oncanplaythrough=r})]);let B;[J,B]=await tai();for(const i of[0,1])fetch('anh/'+SANG(i)+'.webp');await phimNghi;PR=chuong(VS,FS);
+ if(!muon)await Promise.race([phimNghi,new Promise(r=>{vd.oncanplaythrough=r})]);let B;[J,B]=await tai();for(const i of[0,1])fetch('anh/'+SANG(i)+'.webp'+BAN);await phimNghi;PR=chuong(VS,FS);
  const G=J.luoi,o=mo(B,G.o,G.nu*G.nv,1,8);LUOI={...G,o};TR=anhTrang();const TX={},LM=[];
  const vb=(l,a,n,ty,nz,st=0)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,nz,st,0)};
  // them mot byte dem cho cac cot 3 kenh 8 bit (WebGL thich boi so 4)
