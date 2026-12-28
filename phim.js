@@ -3,7 +3,7 @@
 const PHIM=(()=>{
 const g=i=>document.getElementById(i),v=g('vd'),hop=g('phim'),doc=()=>innerWidth<innerHeight,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 // ten tep: {muc net: tep}; muc dau danh sach la net nhat
-const REEL={mach:{dai:50,net:{ngang:[1080,720],doc:[810,540]},canh:[[0,'Mặt tiền'],[6,'Lối vào'],[10,'Lễ tân'],[14,'Sảnh chính'],[18,'Bàn trải nghiệm'],[26.5,'Góc lễ hội'],[30.5,'Tennenbi'],[36.5,'Daishiro'],[42,'Beauty Insider']]},
+const REEL={mach:{dai:50,net:{ngang:[1080,720],doc:[810,540]},canh:[[0,'Mặt tiền'],[6,'Lối vào'],[10,'Lễ tân'],[14,'Sảnh chính'],[18,'Bàn trải nghiệm'],[26,'Góc lễ hội'],[28,'Hòn non bộ'],[30.5,'Tennenbi'],[35,'Daishiro'],[37.5,'Thang máy'],[42.5,'Beauty Insider']]},
  reel:{dai:50,net:{ngang:[1440,1080,720],doc:[1080,720]},canh:[[0,'Mặt tiền'],[5,'Cổng chào'],[8.4,'Lối vào'],[13.4,'Sảnh chính'],[23.4,'Quầy trải nghiệm'],[26.7,'Góc lễ hội'],[31.7,'Khu trưng bày'],[35,'Daishiro'],[38.4,'Beauty Insider'],[43.4,'Kết']]}};
 const TOC=[.5,.75,1,1.25,1.5,2];
 let phim='mach',huong=null,net='tu',toc=1,vua=false,lap=false,mo_='',an=0,keo=false,dangNguon='',nhoTieng=.8,loiLan=0;
