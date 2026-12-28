@@ -36,7 +36,7 @@ void main(){if(uCat&&P.z<.004)discard;vec3 V=normalize(uCam-P),N=normalize(Nn);i
  if(uCat){O=vec4(sqrt(clamp(c*uSang/4.,0.,1.)),1.);return;}O=vec4(agx(c*uSang)+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/200.,1.);}`;
 function chuong(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}}
 // ---- tai du lieu
-const BAN='?v=4',PHAN=4; // canh.bin (gzip) cat 4 phan de tai song song
+const BAN='?v=5',PHAN=4; // canh.bin (gzip) cat 4 phan de tai song song
 async function tai(){
  const kq=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r},J=await(await kq('canh.json'+BAN)).json();let da=0,tong=0;
  const R=await Promise.all([...Array(PHAN).keys()].map(i=>kq('canh.'+i+'.bin'+BAN)));for(const r of R)tong+=+r.headers.get('content-length')||0;
